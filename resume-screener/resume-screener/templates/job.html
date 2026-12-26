@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<p><a href="/">Back to jobs</a></p><h3>{{job.title}}</h3><p style="white-space:pre-wrap">{{job.description}}</p>
+{% if me.role == "candidate" %}
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}">
+<label>Resume (PDF or DOCX, up to 2 MB)<input type="file" name="resume" accept=".pdf,.docx" required></label>
+<button>Submit resume</button></form>
+{% if mine %}<p>Your match: <b>{{mine.score}}%</b><br>Matched: {{mine.matched or "none"}}<br>Missing: {{mine.missing or "none"}}</p>{% endif %}
+{% else %}<h3>Ranked candidates</h3><p>Scores are a screening aid. You make the final decision.</p>
+<ol>{% for a in ranked %}<li>{{a.user.email}} <b>{{a.score}}%</b><meter max="100" value="{{a.score}}"></meter>Matched: {{a.matched or "none"}}<br>Missing: {{a.missing or "none"}}</li>{% else %}<li>No applications yet.</li>{% endfor %}</ol>{% endif %}
+{% endblock %}
